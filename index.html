@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daleelo — Muslim Community Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-950:#0c2e2b;
+    --teal-900:#0f3d3a;
+    --teal-700:#1c5750;
+    --sage-500:#7a9c92;
+    --gold-500:#c89b3c;
+    --gold-300:#e0bd6c;
+    --cream-100:#faf6ee;
+    --cream-200:#f2ecdd;
+    --ink-900:#16211f;
+    --ink-600:#48544f;
+    --line: rgba(22,33,31,0.1);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream-100);
+    color:var(--ink-900);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    margin:0;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-500);
+    font-weight:600;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,246,238,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;max-width:1180px;margin:0 auto;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:21px;color:var(--teal-900);}
+  .logo .mark{width:30px;height:30px;flex:none;}
+  .navlinks{display:flex;gap:34px;font-size:14.5px;font-weight:500;color:var(--ink-600);}
+  .navlinks a{position:relative;padding:4px 0;transition:color .2s;}
+  .navlinks a:hover{color:var(--teal-900);}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--gold-500);transition:width .25s ease;}
+  .navlinks a:hover::after{width:100%;}
+  .navcta{display:flex;gap:12px;align-items:center;}
+  .btn{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13.5px;font-weight:600;letter-spacing:0.02em;
+    padding:11px 22px;border-radius:100px;
+    cursor:pointer;border:1px solid transparent;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-ghost{color:var(--teal-900);border-color:var(--line);background:transparent;}
+  .btn-ghost:hover{border-color:var(--teal-900);}
+  .btn-solid{background:var(--teal-900);color:var(--cream-100);}
+  .btn-solid:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,61,58,0.28);}
+  .btn-gold{background:var(--gold-500);color:var(--teal-950);}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(200,155,60,0.35);}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;padding:108px 32px 90px;overflow:hidden;background:var(--cream-100);}
+  .hero-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.05fr 0.95fr;gap:50px;align-items:center;position:relative;z-index:2;}
+  .hero h1{font-size:clamp(38px,5vw,58px);line-height:1.06;color:var(--teal-950);}
+  .hero h1 em{font-style:normal;color:var(--gold-500);}
+  .hero p.lead{font-size:17.5px;line-height:1.65;color:var(--ink-600);max-width:480px;margin:22px 0 32px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-stats{display:flex;gap:34px;margin-top:48px;}
+  .hero-stats div b{font-family:'Fraunces',serif;font-size:26px;color:var(--teal-900);display:block;}
+  .hero-stats div span{font-size:12.5px;color:var(--ink-600);}
+
+  /* signature: rotating geometric star / qibla compass */
+  .compass-stage{position:relative;height:460px;display:flex;align-items:center;justify-content:center;}
+  .compass-ring{position:absolute;width:100%;height:100%;}
+  .star-slow{animation:spin 90s linear infinite;transform-origin:50% 50%;}
+  .star-med{animation:spin 60s linear infinite reverse;transform-origin:50% 50%;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .needle{animation:float 4.5s ease-in-out infinite;transform-origin:50% 50%;}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-4deg);}50%{transform:translateY(-8px) rotate(4deg);}}
+  .card-float{
+    position:absolute;background:#fff;border-radius:12px;padding:14px 16px;
+    box-shadow:0 20px 40px rgba(15,61,58,0.14);
+    font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:600;color:var(--teal-900);
+    display:flex;align-items:center;gap:10px;
+    animation:bob 6s ease-in-out infinite;
+  }
+  .card-float.c1{top:6%;left:-4%;animation-delay:0s;}
+  .card-float.c2{bottom:10%;right:-6%;animation-delay:1.4s;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--gold-500);}
+
+  /* ===== TICKER / trust bar ===== */
+  .trustbar{background:var(--teal-900);padding:14px 0;overflow:hidden;}
+  .ticker{display:flex;gap:64px;white-space:nowrap;animation:ticker 26s linear infinite;font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:0.08em;color:var(--cream-200);opacity:0.85;text-transform:uppercase;}
+  @keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ===== SECTION shared ===== */
+  section{padding:96px 0;}
+  .section-head{max-width:620px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px);color:var(--teal-950);margin-top:10px;line-height:1.15;}
+  .section-head p{color:var(--ink-600);font-size:16px;margin-top:14px;line-height:1.6;}
+
+  /* ===== FEATURES ===== */
+  .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .feat-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 24px;transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .feat-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(15,61,58,0.1);border-color:transparent;}
+  .feat-icon{width:44px;height:44px;border-radius:10px;background:var(--cream-200);display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+  .feat-card h3{font-size:18px;color:var(--teal-950);margin-bottom:8px;}
+  .feat-card p{font-size:14px;color:var(--ink-600);line-height:1.6;margin:0;}
+
+  /* ===== SPLIT / prayer times ===== */
+  .split{background:var(--teal-950);color:var(--cream-100);border-radius:24px;padding:64px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;position:relative;overflow:hidden;}
+  .split .eyebrow{color:var(--gold-300);}
+  .split h2{color:#fff;font-size:clamp(26px,3vw,36px);margin-top:12px;}
+  .split p{color:rgba(250,246,238,0.72);line-height:1.7;margin-top:16px;font-size:15.5px;}
+  .prayer-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:26px;backdrop-filter:blur(6px);}
+  .prayer-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-family:'Space Grotesk',sans-serif;font-size:14px;}
+  .prayer-row:last-child{border-bottom:none;}
+  .prayer-row.active{color:var(--gold-300);font-weight:600;}
+  .prayer-row.active .pulse{width:7px;height:7px;border-radius:50%;background:var(--gold-300);display:inline-block;margin-right:8px;animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(1.4);}}
+
+  /* ===== DIRECTORY carousel-ish grid ===== */
+  .biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .biz-card{border-radius:var(--radius);overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .3s ease, box-shadow .3s ease;}
+  .biz-card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(15,61,58,0.12);}
+  .biz-img{height:150px;background:linear-gradient(135deg,var(--teal-700),var(--sage-500));position:relative;overflow:hidden;}
+  .biz-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .biz-card:hover .biz-img img{transform:scale(1.06);}
+  .biz-img span.tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,0.92);color:var(--teal-900);font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;padding:5px 11px;border-radius:100px;z-index:2;}
+  .biz-body{padding:18px 20px 22px;}
+  .biz-body h4{font-family:'Fraunces',serif;font-size:17px;color:var(--teal-950);margin:0 0 6px;}
+  .biz-body p{font-size:13px;color:var(--ink-600);margin:0;}
+  .biz-meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:'Space Grotesk',sans-serif;font-size:12px;color:var(--gold-500);font-weight:600;}
+
+  /* ===== CTA ===== */
+  .cta{background:linear-gradient(135deg,var(--gold-500),var(--gold-300));border-radius:24px;padding:70px 60px;text-align:center;position:relative;overflow:hidden;}
+  .cta h2{color:var(--teal-950);font-size:clamp(28px,3.6vw,42px);}
+  .cta p{color:rgba(12,46,43,0.72);margin:16px auto 32px;max-width:460px;font-size:16px;}
+  .cta .btn-solid{background:var(--teal-950);}
+  .cta-photos{display:flex;gap:14px;justify-content:center;margin-top:36px;}
+  .cta-photos img{width:150px;height:100px;object-fit:cover;border-radius:10px;border:3px solid rgba(255,255,255,0.6);box-shadow:0 14px 30px rgba(12,46,43,0.18);transition:transform .3s ease;}
+  .cta-photos img:hover{transform:translateY(-6px) scale(1.03);}
+  @media(max-width:700px){.cta-photos{flex-wrap:wrap;}}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--teal-950);color:rgba(250,246,238,0.65);padding:64px 0 28px;margin-top:96px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,0.08);}
+  .foot-grid h5{font-family:'Space Grotesk',sans-serif;color:#fff;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:16px;}
+  .foot-grid ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:14px;}
+  .foot-grid a:hover{color:var(--gold-300);}
+  .foot-bottom{display:flex;justify-content:space-between;padding-top:24px;font-size:12.5px;}
+
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .compass-stage{height:320px;order:-1;}
+    .feat-grid{grid-template-columns:repeat(2,1fr);}
+    .biz-grid{grid-template-columns:1fr 1fr;}
+    .split{grid-template-columns:1fr;padding:40px 28px;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .navlinks{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <img src="https://daleeloimages.s3.us-east-1.amazonaws.com/daleelo-new-logo-2025.png" alt="Daleelo" style="height:32px;width:auto;">
+    </div>
+    <div class="navlinks">
+      <a href="#features">Directory</a>
+      <a href="#prayer">Prayer Times</a>
+      <a href="#businesses">Businesses</a>
+      <a href="#projects">Projects</a>
+    </div>
+    <div class="navcta">
+      <a class="btn btn-ghost" href="#">Sign In</a>
+      <a class="btn btn-solid" href="#">Add Your Business</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow reveal">Muslim Community Network</p>
+      <h1 class="reveal">Every masjid, business<br> and cause — <em>one Daleelo.</em></h1>
+      <p class="lead reveal">Find halal businesses, prayer times, masajid and community projects near you — and support the causes building your community, all from a single, trusted directory.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-solid" href="#businesses">Explore the Directory →</a>
+        <a class="btn btn-ghost" href="#projects">Support a Project</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div><b>12,400+</b><span>Businesses Listed</span></div>
+        <div><b>860+</b><span>Masajid Mapped</span></div>
+        <div><b>$4.2M</b><span>Raised for Projects</span></div>
+      </div>
+    </div>
+
+    <div class="compass-stage reveal">
+      <svg class="compass-ring star-slow" viewBox="0 0 400 400" style="position:absolute;width:100%;height:100%;">
+        <polygon points="200,40 226,150 340,150 248,218 282,330 200,262 118,330 152,218 60,150 174,150"
+          fill="none" stroke="#c89b3c" stroke-width="1.4" opacity="0.5"/>
+      </svg>
+      <svg class="compass-ring star-med" viewBox="0 0 400 400" style="position:absolute;width:78%;height:78%;">
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#1c5750" stroke-width="1" opacity="0.4" stroke-dasharray="4 8"/>
+        <polygon points="200,70 218,150 300,150 234,200 258,280 200,232 142,280 166,200 100,150 182,150"
+          fill="none" stroke="#0f3d3a" stroke-width="1.4" opacity="0.55"/>
+      </svg>
+      <svg class="needle" width="120" height="120" viewBox="0 0 120 60" style="position:relative;">
+        <path d="M60 4 L74 56 L60 46 L46 56 Z" fill="#0f3d3a"/>
+      </svg>
+      <div class="card-float c1"><span class="dot"></span> Fajr in 2h 14m</div>
+      <div class="card-float c2"><span class="dot"></span> Qibla · 58° NE</div>
+    </div>
+  </div>
+</section>
+
+<div class="trustbar">
+  <div class="ticker">
+    <span>ICQC Land Purchase</span><span>Masjid AbuBakr Expansion</span><span>Sachse Muslim Society</span><span>Islamic School Building Fund</span><span>Mansfield Islamic Center</span>
+    <span>ICQC Land Purchase</span><span>Masjid AbuBakr Expansion</span><span>Sachse Muslim Society</span><span>Islamic School Building Fund</span><span>Mansfield Islamic Center</span>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">What's inside</p>
+      <h2>Everything the community needs, organized for once.</h2>
+      <p>No more switching between five apps for prayer times, halal food, and donations. Daleelo brings it under one roof.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f3d3a" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+        <h3>Masjid Directory</h3>
+        <p>Locate masajid nearby with accurate Iqama timings, facilities, and community events.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f3d3a" stroke-width="1.8"><path d="M3 9l9-6 9 6M4 10v10h5v-6h6v6h5V10"/></svg></div>
+        <h3>Business Listings</h3>
+        <p>Discover Muslim-owned and halal-certified businesses, from restaurants to services.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f3d3a" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Prayer & Qibla</h3>
+        <p>Live Iqama times and a built-in Qibla compass, wherever you are.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f3d3a" stroke-width="1.8"><path d="M12 21s-7-4.6-9.6-9.1C.6 8.4 2.4 5 6 5c2 0 3.4 1 4.5 2.4C11.6 6 13 5 15 5c3.6 0 5.4 3.4 3.6 6.9C19 16.4 12 21 12 21Z"/></svg></div>
+        <h3>Community Projects</h3>
+        <p>Fund masjid expansions and school construction with transparent, trackable progress.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prayer">
+  <div class="wrap">
+    <div class="split reveal">
+      <div>
+        <p class="eyebrow">Never miss a prayer</p>
+        <h2>Iqama timings for your exact masjid, updated in real time.</h2>
+        <p>Pick your home masjid and Daleelo keeps you on schedule with Fajr through Isha — plus a live Qibla compass for wherever the day takes you.</p>
+        <a class="btn btn-gold" style="margin-top:26px;" href="#">Set Your Location →</a>
+      </div>
+      <div class="prayer-card" style="background-image:linear-gradient(135deg, rgba(15,61,58,0.9), rgba(12,46,43,0.94)), url('https://daleelo.org/bootstrap/images/app-screenshots2.png');background-size:cover;background-position:center;">
+        <div class="prayer-row"><span>Fajr</span><span>5:12 AM</span></div>
+        <div class="prayer-row"><span>Dhuhr</span><span>1:24 PM</span></div>
+        <div class="prayer-row active"><span><span class="pulse"></span>Asr</span><span>5:47 PM</span></div>
+        <div class="prayer-row"><span>Maghrib</span><span>8:31 PM</span></div>
+        <div class="prayer-row"><span>Isha</span><span>9:58 PM</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="businesses">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Trending this week</p>
+      <h2>Community favorites near you.</h2>
+      <p>Handpicked, highly-rated listings from the neighborhoods Daleelo serves.</p>
+    </div>
+    <div class="biz-grid">
+      <div class="biz-card reveal">
+        <div class="biz-img"><img src="https://daleelo.org/images/home/almanasik.jpg" alt="Al Manasik" loading="lazy"><span class="tag">Featured</span></div>
+        <div class="biz-body">
+          <h4>Al Manasik</h4>
+          <p>A trusted community favorite, highly rated by locals.</p>
+          <div class="biz-meta"><span>★ 4.9 (312)</span><span>Columbus, OH</span></div>
+        </div>
+      </div>
+      <div class="biz-card reveal">
+        <div class="biz-img"><img src="https://daleelo.org/images/home/super-fresh-produce.jpg" alt="SuperFresh Produce" loading="lazy"><span class="tag">Grocery</span></div>
+        <div class="biz-body">
+          <h4>SuperFresh Produce</h4>
+          <p>Fresh halal meats, groceries and daily essentials.</p>
+          <div class="biz-meta"><span>★ 4.8 (208)</span><span>Columbus, OH</span></div>
+        </div>
+      </div>
+      <div class="biz-card reveal">
+        <div class="biz-img"><img src="https://daleelo.org/images/home/expert-accounting.jpg" alt="Expert Accounting & Tax Services" loading="lazy"><span class="tag">Services</span></div>
+        <div class="biz-body">
+          <h4>Expert Accounting & Tax</h4>
+          <p>Trusted tax and accounting support for the community.</p>
+          <div class="biz-meta"><span>★ 4.9 (146)</span><span>Columbus, OH</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="cta reveal">
+      <p class="eyebrow" style="color:#0c2e2b;">Build the houses of Allah</p>
+      <h2>Fund the next masjid, together.</h2>
+      <p>Every contribution is tracked from groundbreaking to completion — see exactly where your donation goes.</p>
+      <a class="btn btn-solid" href="#">Donate to a Project →</a>
+      <div class="cta-photos reveal">
+        <img src="https://s3.amazonaws.com/daleeloimages/WebBanner/5c56e10f-f884-4423-a297-cf6914bc5f7b.jpg" alt="ICQC Land Purchase" loading="lazy">
+        <img src="https://s3.amazonaws.com/daleeloimages/WebBanner/f1febe8c-408d-47f8-a2c2-a807790e0c07.jpg" alt="Masjid AbuBakr Expansion" loading="lazy">
+        <img src="https://s3.amazonaws.com/daleeloimages/WebBanner/f670e0aa-b838-4c3a-bba3-34300625f8f9.jpg" alt="Sachse Muslim Society New Masjid" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:14px;">
+          <svg class="mark" viewBox="0 0 40 40" fill="none"><path d="M20 2 L23.5 14 L36 14 L26 21.5 L29.5 34 L20 26.5 L10.5 34 L14 21.5 L4 14 L16.5 14 Z" fill="#c89b3c"/></svg>
+          Daleelo
+        </div>
+        <p style="font-size:13.5px;line-height:1.6;max-width:260px;">Supporting the construction and expansion of masajid and schools across North America.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul><li><a href="#">Masjid Directory</a></li><li><a href="#">Business Directory</a></li><li><a href="#">Trip Planner</a></li><li><a href="#">Prayer Times</a></li></ul>
+      </div>
+      <div>
+        <h5>Foundation</h5>
+        <ul><li><a href="#">Community Projects</a></li><li><a href="#">Donate</a></li><li><a href="#">Add a Project</a></li></ul>
+      </div>
+      <div>
+        <h5>Connect</h5>
+        <ul><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">Twitter / X</a></li><li><a href="mailto:admin@daleelo.org">admin@daleelo.org</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Daleelo Foundation. All rights reserved.</span>
+      <span>Concept redesign — not affiliated</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
